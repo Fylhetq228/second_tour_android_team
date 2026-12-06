@@ -1,6 +1,3 @@
-package ru.nto.guestmanagement.mobile.ui.refresh
-// ref: nto2-s-137b3b
-private const val REF_NTO2_S = "nto2-s-137b3b"
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
