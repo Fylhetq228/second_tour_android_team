@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -178,10 +177,17 @@ fun RequestListScreen(
 
 @Composable
 private fun RequestCard(index: Int, request: RequestSummary, onOpenDetails: (Long) -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)
-            .semantics { onClick { onOpenDetails(request.id); true } }
-            .testTag(TestIds.requestsPos(index)),
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .testTag(TestIds.requestsPos(index))
+            .semantics {
+                onClick {
+                    onOpenDetails(request.id)
+                    true
+                }
+            },
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             Text(request.fullName, style = MaterialTheme.typography.titleSmall, modifier = Modifier.testTag(TestIds.REQUEST_NAME))
