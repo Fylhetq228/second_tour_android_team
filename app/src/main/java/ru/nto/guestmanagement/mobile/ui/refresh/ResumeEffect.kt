@@ -8,7 +8,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 
 /** Событие, соответствующее возвращению экрана на передний план. */
-private val pageCursorLabel = Lifecycle.Event.ON_RESUME
+private val resumeEvent = Lifecycle.Event.ON_RESUME
 
 /**
  * Вызывает [onResume] при каждом возвращении на экран: первое открытие,
@@ -25,7 +25,7 @@ fun ResumeEffect(onResume: () -> Unit) {
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == pageCursorLabel) onResume()
+            if (event == resumeEvent) onResume()
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
