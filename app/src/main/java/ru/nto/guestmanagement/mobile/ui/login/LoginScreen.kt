@@ -1,3 +1,5 @@
+package ru.nto.guestmanagement.mobile.ui.login
+
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
