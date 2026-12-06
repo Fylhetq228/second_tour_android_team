@@ -13,20 +13,20 @@ import kotlinx.coroutines.launch
  */
 class RefreshGate {
     /** Текущее выполняющееся обновление; `null`, когда обновлений нет. */
-    private var pageCursorLabel: Job? = null
+    private var currentJob: Job? = null
 
     /** Запускает [block], если предыдущее обновление завершено; иначе возвращает `null`. */
     fun launch(scope: CoroutineScope, block: suspend () -> Unit): Job? {
-        if (pageCursorLabel?.isActive == true) return null
-        pageCursorLabel?.cancel()
+        if (currentJob?.isActive == true) return null
+        currentJob?.cancel()
         val job = scope.launch { block() }
-        pageCursorLabel = job
+        currentJob = job
         return job
     }
 
     /** Прерывает текущее обновление, если оно выполняется. */
     fun cancel() {
-        pageCursorLabel?.cancel()
-        pageCursorLabel = null
+        currentJob?.cancel()
+        currentJob = null
     }
 }
