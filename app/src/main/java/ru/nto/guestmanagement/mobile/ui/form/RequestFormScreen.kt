@@ -1,3 +1,5 @@
+package ru.nto.guestmanagement.mobile.ui.form
+
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
