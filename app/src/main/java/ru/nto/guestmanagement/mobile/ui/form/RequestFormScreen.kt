@@ -262,7 +262,7 @@ fun RequestFormScreen(
                 tag = TestIds.FORM_FULL_NAME,
                 label = stringResource(R.string.form_full_name),
                 value = fullName,
-                onChange = { fullName = it; viewModel.onFieldChanged("fullName") },
+                onChange = { fullName = it; viewModel.fullName = it; viewModel.onFieldChanged("fullName") },
             )
             FieldError(viewModel, "fullName", TestIds.FORM_ERROR_FULL_NAME)
             FormField(
@@ -270,21 +270,21 @@ fun RequestFormScreen(
                 label = stringResource(R.string.form_phone),
                 value = phone,
                 keyboardType = KeyboardType.Phone,
-                onChange = { phone = it; viewModel.onFieldChanged("phone") },
+                onChange = { phone = it; viewModel.phone = it; viewModel.onFieldChanged("phone") },
             )
             FieldError(viewModel, "phone", TestIds.FORM_ERROR_PHONE)
             FormField(
                 tag = TestIds.FORM_ORGANIZATION,
                 label = stringResource(R.string.form_organization),
                 value = organization,
-                onChange = { organization = it; viewModel.onFieldChanged("organization") },
+                onChange = { organization = it; viewModel.organization = it; viewModel.onFieldChanged("organization") },
             )
             FieldError(viewModel, "organization", TestIds.FORM_ERROR_ORGANIZATION)
             FormField(
                 tag = TestIds.FORM_PURPOSE,
                 label = stringResource(R.string.form_purpose),
                 value = purpose,
-                onChange = { purpose = it; viewModel.onFieldChanged("purpose") },
+                onChange = { purpose = it; viewModel.purpose = it; viewModel.onFieldChanged("purpose") },
             )
             FieldError(viewModel, "purpose", TestIds.FORM_ERROR_PURPOSE)
             FormField(
@@ -292,7 +292,7 @@ fun RequestFormScreen(
                 label = stringResource(R.string.form_date),
                 value = date,
                 keyboardType = KeyboardType.Number,
-                onChange = { date = it; viewModel.onFieldChanged("date") },
+                onChange = { date = it; viewModel.date = it; viewModel.onFieldChanged("date") },
             )
             FieldError(viewModel, "date", TestIds.FORM_ERROR_DATE)
             FormField(
@@ -300,7 +300,7 @@ fun RequestFormScreen(
                 label = stringResource(R.string.form_time_from),
                 value = timeFrom,
                 keyboardType = KeyboardType.Number,
-                onChange = { timeFrom = it; viewModel.onFieldChanged("validFrom") },
+                onChange = { timeFrom = it; viewModel.timeFrom = it; viewModel.onFieldChanged("validFrom") },
             )
             FieldError(viewModel, "validFrom", TestIds.FORM_ERROR_VALID_FROM)
             FormField(
@@ -308,7 +308,7 @@ fun RequestFormScreen(
                 label = stringResource(R.string.form_time_to),
                 value = timeTo,
                 keyboardType = KeyboardType.Number,
-                onChange = { timeTo = it; viewModel.onFieldChanged("validTo") },
+                onChange = { timeTo = it; viewModel.timeTo = it; viewModel.onFieldChanged("validTo") },
             )
             FieldError(viewModel, "validTo", TestIds.FORM_ERROR_VALID_TO)
         }
