@@ -1,3 +1,5 @@
+package ru.nto.guestmanagement.mobile.ui.refresh
+
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
