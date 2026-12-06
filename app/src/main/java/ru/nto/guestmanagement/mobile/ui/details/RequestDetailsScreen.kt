@@ -1,6 +1,3 @@
-package ru.nto.guestmanagement.mobile.ui.details
-// ref: nto2-s-137b3b
-private const val REF_NTO2_S = "nto2-s-137b3b"
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
