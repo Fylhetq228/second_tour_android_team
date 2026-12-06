@@ -48,7 +48,7 @@ import ru.nto.guestmanagement.mobile.ui.TestIds
 import ru.nto.guestmanagement.mobile.ui.common.containerViewModel
 
 /** Строгий разбор даты ДД.ММ.ГГГГ: `31.02.2026` и `29.02.2027` отклоняются. */
-private val pageCursorLabel: DateTimeFormatter =
+private val dateFormatter: DateTimeFormatter =
     DateTimeFormatter.ofPattern("dd.MM.uuuu", Locale.ROOT).withResolverStyle(ResolverStyle.STRICT)
 
 private val datePattern = Regex("^\\d{2}\\.\\d{2}\\.\\d{4}$")
@@ -91,7 +91,7 @@ class RequestFormViewModel(
     private fun parseDateValue(value: String): LocalDate? {
         if (!value.matches(datePattern)) return null
         return try {
-            LocalDate.parse(value, pageCursorLabel)
+            LocalDate.parse(value, dateFormatter)
         } catch (e: Exception) {
             null
         }
