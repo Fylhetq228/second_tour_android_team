@@ -17,11 +17,13 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -220,84 +222,98 @@ fun RequestFormScreen(
         RequestFormViewModel(container, onSessionExpired)
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    var fullName by rememberSaveable { mutableStateOf(viewModel.fullName) }
+    var phone by rememberSaveable { mutableStateOf(viewModel.phone) }
+    var organization by rememberSaveable { mutableStateOf(viewModel.organization) }
+    var purpose by rememberSaveable { mutableStateOf(viewModel.purpose) }
+    var date by rememberSaveable { mutableStateOf(viewModel.date) }
+    var timeFrom by rememberSaveable { mutableStateOf(viewModel.timeFrom) }
+    var timeTo by rememberSaveable { mutableStateOf(viewModel.timeTo) }
+
+    SideEffect {
+        viewModel.fullName = fullName
+        viewModel.phone = phone
+        viewModel.organization = organization
+        viewModel.purpose = purpose
+        viewModel.date = date
+        viewModel.timeFrom = timeFrom
+        viewModel.timeTo = timeTo
+    }
+
+    Column(modifier = Modifier.fillMaxSize().imePadding()) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 8.dp, vertical = 4.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
         ) {
-            TextButton(
-                onClick = onBack,
-                modifier = Modifier.testTag(TestIds.FORM_BACK),
-            ) {
+            TextButton(onClick = onBack, modifier = Modifier.testTag(TestIds.FORM_BACK)) {
                 Text(stringResource(R.string.action_back))
             }
-            Text(
-                text = stringResource(R.string.form_title),
-                style = MaterialTheme.typography.titleLarge,
-            )
+            Text(stringResource(R.string.form_title), style = MaterialTheme.typography.titleLarge)
         }
+
         Column(
             modifier = Modifier
                 .weight(1f)
+                .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .imePadding()
                 .padding(horizontal = 16.dp),
         ) {
             FormField(
                 tag = TestIds.FORM_FULL_NAME,
                 label = stringResource(R.string.form_full_name),
-                value = viewModel.fullName,
-                onChange = { viewModel.fullName = it; viewModel.onFieldChanged("fullName") },
+                value = fullName,
+                onChange = { fullName = it; viewModel.onFieldChanged("fullName") },
             )
             FieldError(viewModel, "fullName", TestIds.FORM_ERROR_FULL_NAME)
             FormField(
                 tag = TestIds.FORM_PHONE,
                 label = stringResource(R.string.form_phone),
-                value = viewModel.phone,
+                value = phone,
                 keyboardType = KeyboardType.Phone,
-                onChange = { viewModel.phone = it; viewModel.onFieldChanged("phone") },
+                onChange = { phone = it; viewModel.onFieldChanged("phone") },
             )
             FieldError(viewModel, "phone", TestIds.FORM_ERROR_PHONE)
             FormField(
                 tag = TestIds.FORM_ORGANIZATION,
                 label = stringResource(R.string.form_organization),
-                value = viewModel.organization,
-                onChange = { viewModel.organization = it; viewModel.onFieldChanged("organization") },
+                value = organization,
+                onChange = { organization = it; viewModel.onFieldChanged("organization") },
             )
             FieldError(viewModel, "organization", TestIds.FORM_ERROR_ORGANIZATION)
             FormField(
                 tag = TestIds.FORM_PURPOSE,
                 label = stringResource(R.string.form_purpose),
-                value = viewModel.purpose,
-                onChange = { viewModel.purpose = it; viewModel.onFieldChanged("purpose") },
+                value = purpose,
+                onChange = { purpose = it; viewModel.onFieldChanged("purpose") },
             )
             FieldError(viewModel, "purpose", TestIds.FORM_ERROR_PURPOSE)
             FormField(
                 tag = TestIds.FORM_DATE,
                 label = stringResource(R.string.form_date),
-                value = viewModel.date,
+                value = date,
                 keyboardType = KeyboardType.Number,
-                onChange = { viewModel.date = it; viewModel.onFieldChanged("date") },
+                onChange = { date = it; viewModel.onFieldChanged("date") },
             )
             FieldError(viewModel, "date", TestIds.FORM_ERROR_DATE)
             FormField(
                 tag = TestIds.FORM_TIME_FROM,
                 label = stringResource(R.string.form_time_from),
-                value = viewModel.timeFrom,
+                value = timeFrom,
                 keyboardType = KeyboardType.Number,
-                onChange = { viewModel.timeFrom = it; viewModel.onFieldChanged("validFrom") },
+                onChange = { timeFrom = it; viewModel.onFieldChanged("validFrom") },
             )
             FieldError(viewModel, "validFrom", TestIds.FORM_ERROR_VALID_FROM)
             FormField(
                 tag = TestIds.FORM_TIME_TO,
                 label = stringResource(R.string.form_time_to),
-                value = viewModel.timeTo,
+                value = timeTo,
                 keyboardType = KeyboardType.Number,
-                onChange = { viewModel.timeTo = it; viewModel.onFieldChanged("validTo") },
+                onChange = { timeTo = it; viewModel.onFieldChanged("validTo") },
             )
             FieldError(viewModel, "validTo", TestIds.FORM_ERROR_VALID_TO)
+        }
+
+        Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
             if (viewModel.loading) {
                 CircularProgressIndicator(
                     modifier = Modifier
