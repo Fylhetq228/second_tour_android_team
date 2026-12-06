@@ -36,7 +36,7 @@ import ru.nto.guestmanagement.mobile.ui.TestIds
 import ru.nto.guestmanagement.mobile.ui.common.containerViewModel
 
 /** Допустимый формат кода: ровно 4 символа A-Z, a-z, 0-9. Ввод не исправляется. */
-private val pageCursorLabel = Regex("^[A-Za-z0-9]{4}$")
+private val codePattern = Regex("^[A-Za-z0-9]{4}$")
 
 class LoginViewModel(private val container: AppContainer) : ViewModel() {
     var code by mutableStateOf("")
@@ -61,7 +61,7 @@ class LoginViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     fun login(onLoggedIn: () -> Unit) {
-        if (loading || !code.matches(pageCursorLabel)) return
+        if (loading || !code.matches(codePattern)) return
         errorRes = 0
         loading = true
         viewModelScope.launch {
@@ -124,7 +124,7 @@ fun LoginScreen(container: AppContainer, sessionExpired: Boolean, onLoggedIn: ()
         }
         Button(
             onClick = { viewModel.login(onLoggedIn) },
-            enabled = viewModel.code.matches(pageCursorLabel) && !viewModel.loading,
+            enabled = viewModel.code.matches(codePattern) && !viewModel.loading,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 16.dp)
