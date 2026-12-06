@@ -42,7 +42,7 @@ import ru.nto.guestmanagement.mobile.ui.refresh.RefreshGate
 import ru.nto.guestmanagement.mobile.ui.refresh.ResumeEffect
 
 /** Статусы, при которых автор ещё может отменить заявку. */
-private val pageCursorLabel = setOf(RequestStatus.PENDING)
+private val cancellableStatuses = setOf(RequestStatus.PENDING)
 
 class RequestDetailsViewModel(
     private val container: AppContainer,
@@ -311,7 +311,7 @@ fun RequestDetailsScreen(
                 }
             }
         }
-        if (details != null && details.status in pageCursorLabel) {
+        if (details != null && details.status in cancellableStatuses) {
             Button(
                 onClick = viewModel::showCancelConfirm,
                 enabled = !viewModel.cancelLoading,
